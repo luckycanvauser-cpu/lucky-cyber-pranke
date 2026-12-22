@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LUCKY CYBER PRANK – Made by Lucky</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--g:#39ff88;--b:#2f7bff;--c:#21e6ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:#000}
+body{color:#d8fff0;font:16px/1.6 'Share Tech Mono',monospace;min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+.tag{position:sticky;top:0;z-index:5;background:#021a22;color:var(--c);text-align:center;padding:calc(6px + env(safe-area-inset-top)) 8px 6px;border-bottom:1px solid var(--c);font-size:13px}
+main,footer{max-width:900px;margin:auto;padding:20px 16px;text-align:center}
+h1,h2{font-family:Orbitron,sans-serif}
+h1{font-size:clamp(2rem,9vw,4.2rem);line-height:1.15;color:var(--g);text-shadow:0 0 12px var(--g),0 0 34px var(--b);margin-top:8vh}
+h2{color:var(--c);font-size:1.2rem;margin-bottom:8px}
+.by{letter-spacing:4px;color:var(--c);margin:10px 0}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:18px 0}
+button{font:inherit;min-height:48px;padding:10px 20px;background:#00130d;color:var(--g);border:1px solid var(--g);border-radius:8px;cursor:pointer;box-shadow:0 0 10px #39ff8855;transition:.25s}
+button:hover{box-shadow:0 0 22px var(--g);transform:translateY(-2px)}
+button:focus-visible{outline:3px solid #fff}
+button.big{background:var(--g);color:#000;font-weight:bold;font-size:1.1rem}
+button.blue{color:var(--c);border-color:var(--b);box-shadow:0 0 10px #2f7bff88}
+.box{background:#000c12e6;border:1px solid #21e6ff66;border-radius:10px;padding:18px;margin:18px 0;text-align:left}
+.box ol{padding-left:22px}
+.hide{display:none!important}
+#pct{font:900 3.5rem Orbitron,sans-serif;color:var(--c);text-shadow:0 0 18px var(--b)}
+.bar{height:14px;border:1px solid var(--g);border-radius:8px;overflow:hidden}
+#fill{height:100%;width:0;background:linear-gradient(90deg,var(--b),var(--c),var(--g));transition:width .3s}
+#term{height:220px;overflow-y:auto;color:var(--g);font-size:14px;overflow-wrap:anywhere}
+#term p:last-child::after{content:' █';animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+#net{display:block;width:100%;height:220px;border:1px solid #2f7bff66;border-radius:10px;background:#00060c}
+#done{border-color:var(--g);text-align:center}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--c);color:#000;padding:8px 16px;border-radius:8px;width:max-content;max-width:92%;z-index:9}
+#load{position:fixed;inset:0;background:#000;z-index:10;display:grid;place-content:center;color:var(--g);animation:out .4s 1.2s forwards}
+@keyframes out{to{opacity:0;visibility:hidden}}
+footer{font-size:13px;color:#8ab}
+@media(max-width:500px){.row button{flex:1 1 140px}}
+@media(prefers-reduced-motion:reduce){#term p::after{animation:none!important}button{transition:none}}
+</style>
+</head>
+<body>
+<div id="load">Loading simulation…</div>
+<canvas id="bg"></canvas>
+<div class="tag">SIMULATION ONLY: a harmless prank. Nothing on your device is accessed.</div>
+
+<main>
+<section id="home">
+  <h1>LUCKY CYBER PRANK</h1>
+  <p class="by">MADE BY LUCKY</p>
+  <p>Cyber Security Simulation Experience</p>
+  <div class="row">
+    <button class="big" id="start">START SIMULATION</button>
+    <button class="blue" id="howBtn">How It Works</button>
+    <button class="blue" id="aboutBtn">About</button>
+  </div>
+  <div class="box" id="how">
+    <h2>How It Works</h2>
+    <ol>
+      <li>Press Start Simulation.</li>
+      <li>Watch a made-up scan with random fictional messages.</li>
+      <li>At the end, the page confirms it was only a prank.</li>
+    </ol>
+  </div>
+  <div class="box" id="about">
+    <h2>About Lucky</h2>
+    <p>Lucky made this project with HTML, CSS and JavaScript as a fun, safe cyber-style animation. It collects no personal data, sends no messages and runs no commands on your device.</p>
+  </div>
+</section>
+
+<section id="sim" class="hide">
+  <h2>Fictional Security Simulation</h2>
+  <div id="pct" aria-live="off">0%</div>
+  <div class="bar"><div id="fill"></div></div>
+  <div class="box" id="term" role="log"></div>
+  <canvas id="net" aria-label="Imaginary network animation"></canvas>
+  <div class="box hide" id="done">
+    <h2>Security simulation completed!</h2>
+    <p>This was a harmless prank simulation. Your device is safe and was never scanned. 😄</p>
+  </div>
+  <div class="row">
+    <button id="stop">Stop Simulation</button>
+    <button id="reset">Reset</button>
+    <button id="restart">Restart</button>
+    <button class="blue" id="homeBtn">Home</button>
+  </div>
+</section>
+
+<div class="row">
+  <button class="blue" id="snd" aria-pressed="true">Sound: ON</button>
+  <button class="blue" id="full">Full Screen</button>
+  <button class="blue" id="copy">Copy Website Link</button>
+</div>
+</main>
+<footer>Created with HTML, CSS &amp; JavaScript | Made by Lucky.</footer>
+<div id="toast" class="hide" role="status"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+let timer = null, pct = 0, sound = true, audio, toastTimer;
+
+function beep(freq, len = .05) {
+  if (!sound) return;
+  try {
+    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+    audio.resume();
+    const o = audio.createOscillator(), v = audio.createGain();
+    o.type = 'square';
+    o.frequency.value = freq;
+    v.gain.value = .03;
+    o.connect(v); v.connect(audio.destination);
+    o.start(); o.stop(audio.currentTime + len);
+  } catch (e) {}
+}
+
+function toast(text) {
+  $('toast').textContent = text;
+  $('toast').classList.remove('hide');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $('toast').classList.add('hide'), 3000);
+}
+
+function log(text) {
+  const p = document.createElement('p');
+  p.textContent = '> ' + text;
+  $('term').appendChild(p);
+  $('term').scrollTop = $('term').scrollHeight;
+}
+
+const steps = {0:'Initializing simulation...', 25:'Checking demo network...', 60:'Analyzing fictional data...'};
+const random = ['Polishing imaginary firewall','Counting pretend packets','Waking up cartoon robot','Untangling virtual cables','Feeding the digital hamster','Decoding a made-up pizza recipe','Pinging planet Lucky-7'];
+
+function show(p) {
+  pct = p;
+  $('pct').textContent = p + '%';
+  $('fill').style.width = p + '%';
+}
+
+function stop() { clearInterval(timer); timer = null; }
+
+function reset() {
+  stop(); show(0);
+  $('term').textContent = '';
+  $('done').classList.add('hide');
+  $('stop').textContent = 'Stop Simulation';
+  log('Ready. Press Restart to begin the demo.');
+}
+
+function run() {
+  timer = setInterval(() => {
+    show(pct + 1);
+    beep(300 + Math.random() * 600, .03);
+    if (steps[pct]) log(steps[pct]);
+    else if (pct % 8 === 0) log('[demo] ' + random[Math.floor(Math.random() * random.length)] + '... OK');
+    if (pct >= 100) {
+      stop();
+      log('Security simulation completed!');
+      log('This was a harmless prank simulation.');
+      $('done').classList.remove('hide');
+      [523, 659, 784].forEach((f, i) => setTimeout(() => beep(f, .2), i * 180));
+    }
+  }, 160);
+}
+
+function start() {
+  $('home').classList.add('hide');
+  $('sim').classList.remove('hide');
+  reset();
+  $('term').textContent = '';
+  log(steps[0]);
+  sizeNet();
+  scrollTo(0, 0);
+  run();
+}
+
+$('start').onclick = $('restart').onclick = start;
+$('reset').onclick = reset;
+$('stop').onclick = () => {
+  if (timer) {
+    stop(); log('Simulation stopped.');
+    $('stop').textContent = 'Resume Simulation';
+  } else if (pct > 0 && pct < 100) {
+    log('Simulation resumed.');
+    $('stop').textContent = 'Stop Simulation';
+    run();
+  }
+};
+$('homeBtn').onclick = () => {
+  reset();
+  $('sim').classList.add('hide');
+  $('home').classList.remove('hide');
+};
+$('howBtn').onclick = () => $('how').scrollIntoView({block:'center'});
+$('aboutBtn').onclick = () => $('about').scrollIntoView({block:'center'});
+
+$('snd').onclick = () => {
+  sound = !sound;
+  $('snd').textContent = 'Sound: ' + (sound ? 'ON' : 'OFF');
+  $('snd').setAttribute('aria-pressed', sound);
+  beep(700);
+};
+
+$('full').onclick = () => {
+  const el = document.documentElement;
+  if (document.fullscreenElement || document.webkitFullscreenElement) {
+    (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    return;
+  }
+  const open = el.requestFullscreen || el.webkitRequestFullscreen;
+  const fail = () => toast('Full screen is not supported here. On iPhone, use Share → Add to Home Screen.');
+  if (!open) return fail();
+  const result = open.call(el);
+  if (result) result.catch(fail);
+};
+
+$('copy').onclick = () => {
+  const fail = () => toast('Could not copy. Copy the link from the address bar.');
+  if (!navigator.clipboard) return fail();
+  navigator.clipboard.writeText(location.href).then(() => toast('Link copied!'), fail);
+};
+
+// Background particles and imaginary network
+const bg = $('bg'), net = $('net');
+const dots = n => Array.from({length:n}, () => ({x:Math.random(), y:Math.random(), dx:(Math.random() - .5) / 900, dy:(Math.random() - .5) / 900}));
+const stars = dots(60), nodes = dots(18);
+
+function sizeNet() { net.width = net.clientWidth; net.height = net.clientHeight; }
+function sizeBg() { bg.width = innerWidth; bg.height = innerHeight; sizeNet(); }
+addEventListener('resize', sizeBg);
+sizeBg();
+
+function draw(canvas, list, link, move) {
+  const x = canvas.getContext('2d'), w = canvas.width, h = canvas.height;
+  x.clearRect(0, 0, w, h);
+  list.forEach((a, i) => {
+    if (move) {
+      a.x += a.dx; a.y += a.dy;
+      if (a.x < 0 || a.x > 1) a.dx *= -1;
+      if (a.y < 0 || a.y > 1) a.dy *= -1;
+    }
+    x.fillStyle = i % 3 ? '#21e6ff' : '#39ff88';
+    x.fillRect(a.x * w - 2, a.y * h - 2, 4, 4);
+    if (link) list.slice(i + 1).forEach(b => {
+      if (Math.hypot((a.x - b.x) * w, (a.y - b.y) * h) < link) {
+        x.strokeStyle = '#2f7bff77';
+        x.beginPath(); x.moveTo(a.x * w, a.y * h); x.lineTo(b.x * w, b.y * h); x.stroke();
+      }
+    });
+  });
+}
+
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function frame() {
+  draw(bg, stars, 0, !calm);
+  if (net.width) draw(net, nodes, 130, timer && !calm);
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
